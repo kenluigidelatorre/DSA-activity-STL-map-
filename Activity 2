@@ -1,0 +1,46 @@
+#include <iostream>
+#include <string>
+#include <map>
+using namespace std;
+
+int main() {
+    map<string, int> ageMaps;
+    ageMaps.insert(pair<string, int>("Ken", 10));
+    ageMaps.insert(pair<string, int>("Luigi", 15));
+    ageMaps.insert(pair<string, int>("Ivan", 20));
+    ageMaps["Carl"] = 25;
+    ageMaps["Zephanie"] = 30;
+    ageMaps["Luigi"] = 16;
+
+    cout << "Map Size: " << endl;
+    for (const auto& ages : ageMaps) {
+        cout << ages.first << ": " << ages.second << "\n";
+    }
+    cout << endl;
+
+    string name;
+    cout << "Enter a Name: ";
+    cin >> name;
+    auto it = ageMaps.find(name);
+    if (it != ageMaps.end()) {
+        cout << it->first << ": " << it->second << endl;
+    } else {
+        cout << "Name doesn't exist!" << endl;
+    }
+    cout << endl;
+
+    ageMaps.erase("Carl");
+
+    int count = 0;
+    for (const auto& age : ageMaps) {
+        count++;
+    }
+
+    cout << "Updated Map Size after deletion: " << count << endl;
+    cout << "Contents of the map:" << endl;
+    for (const auto& age : ageMaps) {
+        cout << age.first << ", " << age.second << endl;
+    }
+
+    return 0;
+}
