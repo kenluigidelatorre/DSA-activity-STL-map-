@@ -1,0 +1,29 @@
+#include <iostream>
+#include <map>
+using namespace std;
+
+void displayGrades(const map<char, int>& grades) {
+    for (auto& e : grades) {
+        cout << "Grade " << e.first << ": " << e.second << endl;
+    }
+}
+
+int main() {
+    map<char, int> grades;
+
+    grades['C'] = 80;
+    grades['A'] = 90;
+    grades['F'] = 70;
+    grades['B'] = 85;
+    grades['D'] = 75;
+
+    cout << "Map contents: " << endl;
+    for (auto& e : grades) {
+        cout << e.first << " - " << e.second << endl;
+    }
+
+    cout << "\nCustom Format:\n";
+    displayGrades(grades);
+
+    return 0;
+}
